@@ -579,6 +579,24 @@ html.cinema {overflow:hidden}
  #overture .o-lang{font-size:.75rem}
 }
 </style>
+<style>
+nav a{white-space:nowrap}
+@media (min-width:851px) and (max-width:1220px){
+  #mast .bar{gap:18px;padding-inline:3.4%}
+  #mast .tools{min-width:0}
+  #mast nav{gap:clamp(12px,calc(5vw - 29px),30px);font-size:clamp(.86rem,1.38vw,.94rem)}
+  #mast .brand{font-size:clamp(1.03rem,1.77vw,1.25rem);gap:8px}
+  #mast .brand img{width:28px}
+}
+@media(max-width:850px){.menu-open nav{max-height:calc(100svh - var(--bar));overflow-y:auto}}
+
+#team a{transition:color .22s}
+#team a:hover,#team a:focus-visible{color:#ff804c;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.team-history{display:flex;align-items:center;align-self:center;gap:11px;color:var(--orange);font-size:clamp(1rem,1.32vw,1.38rem);letter-spacing:-.025em}
+.team-history svg{width:1.22em;height:1.22em}
+@media(min-width:741px){#team .team-names,#team .team-guidance{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){#team .team-history{grid-column:1/-1;padding-top:10px}}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -602,6 +620,7 @@ html.cinema {overflow:hidden}
    <a href="#experiments" data-zh="实验设计">Experiments</a>
    <a href="#results" data-zh="实验结果">Results</a>
    <a href="#team" data-zh="团队">Team</a>
+   <a href="mem.html" data-zh="时间线" title="Project timeline">Mem</a>
   </nav>
   <div class="tools">
    <button id="language" aria-label="切换到中文"><svg><use href="#globe"/></svg><span lang="zh-CN">中文</span></button>
@@ -726,17 +745,17 @@ html.cinema {overflow:hidden}
    <div class="kicker" data-zh="项目团队">People</div>
    <h2 id="team-title" data-zh="团队成员">Meet the team<span>.</span></h2>
    <ul class="team-names" role="list" lang="en">
-    <li>Yujie Jia</li>
-    <li>Xinyue Zhang</li>
-    <li>Zhilong Wan</li>
-    <li>Rui Li</li>
-    <li>Xiaopeng Lin</li>
-    <li>Jinwen Ma</li>
-    <li>Guodong Qi</li>
+    <li><a href="mem.html?member=yujie" lang="en">Yujie Jia</a></li>
+    <li><a href="mem.html?member=xinyue" lang="en">Xinyue Zhang</a></li>
+    <li><a href="mem.html?member=zhilong" lang="en">Zhilong Wan</a></li>
+    <li><a href="mem.html?member=guodong" lang="en">Guodong Qi</a></li>
+    <li><a href="mem.html?member=xiaopeng" lang="en">Xiaopeng Lin</a></li>
+    <li><a href="mem.html?member=jinwen" lang="en">Jinwen Ma</a></li>
    </ul>
    <div class="team-guidance">
     <div><h3 data-zh="指导老师">Faculty Advisor</h3><span lang="en">Wenbo Ding</span></div>
-    <div><h3 data-zh="指导师兄">Senior Mentor</h3><span lang="en">Hengfei Zhao</span></div>
+    <div><h3 data-zh="指导师兄">Senior Mentor</h3><a href="mem.html?member=rui" lang="en">Rui Li</a></div>
+    <a class="team-history" href="mem.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v-4M4 6h4M4 6a9 9 0 1 1-1 9"/><path d="M12 7v5l3.5 2"/></svg><span data-zh="项目时间线">Project timeline</span></a>
    </div>
   </div>
  </section>
@@ -1212,6 +1231,7 @@ function mediaUrl(kind){
    label($('#dismiss'),tr('Close','关闭'));
    label(menu,tr('Menu','菜单'));
    nav.setAttribute('aria-label',tr('Project','项目导航'));
+   nav.querySelector('[href="mem.html"]').title=tr('Project timeline','项目时间线');
    playbackLabels();
    renderGuess();
    all('[data-video]').forEach(el=>label(el,(el.dataset.video==='sketch'?tr('Enlarge ','放大'):tr('Play ','播放'))+items[el.dataset.video].name[language]));
